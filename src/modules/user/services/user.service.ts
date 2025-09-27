@@ -11,6 +11,8 @@ import { Sequelize } from "sequelize-typescript";
 import { EError } from "@/common/enums/errors.enum";
 import { IUserCreate } from "../interfaces/user-create.interface";
 import { HashService } from "@/modules/hash/hash.service";
+import * as fs from "fs/promises";
+import * as path from "path";
 
 @Injectable()
 export class UserService {
@@ -43,6 +45,8 @@ export class UserService {
       passwordHash,
     });
 
+    await this.createUserDir(user.id);
+
     return user;
   }
 
@@ -61,6 +65,38 @@ export class UserService {
       return;
     }
 
+    await this.removeUserDir(id);
+
     await this.userRepository.deleteById(id);
+  }
+
+  private async createUserDir(userId: number): Promise<void> {
+    const dirPath = path.join(
+      process.cwd(),
+      "media",
+      "users",
+      userId.toString(),
+    );
+
+    try {
+      await fs.access(dirPath);
+    } catch {
+      await fs.mkdir(dirPath, { recursive: true });
+    }
+  }
+
+  private async removeUserDir(userId: number): Promise<void> {
+    const dirPath = path.join(
+      process.cwd(),
+      "media",
+      "users",
+      userId.toString(),
+    );
+
+    try {
+      await fs.access(dirPath);
+    } catch {
+      await fs.rmdir(dirPath, { recursive: true });
+    }
   }
 }
