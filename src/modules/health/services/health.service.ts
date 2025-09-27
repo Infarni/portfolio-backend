@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { IHealthCheckResponse } from "./interfaces/check-response.interface";
+import { IHealthCheckResponse } from "../interfaces/check-response.interface";
 import { Sequelize } from "sequelize";
 import { InjectConnection } from "@nestjs/sequelize";
 

@@ -1,8 +1,8 @@
 import { Controller, Get } from "@nestjs/common";
 import { ApiOkResponse, ApiTags } from "@nestjs/swagger";
-import { HealthService } from "./health.service";
-import { IHealthCheckResponse } from "./interfaces/check-response.interface";
-import { HealthCheckResponseDto } from "./dto/check-response.dto";
+import { HealthService } from "../services/health.service";
+import { IHealthCheckResponse } from "../interfaces/check-response.interface";
+import { HealthCheckResponseDto } from "../dto/check-response.dto";
 
 const NAMESPACE = "health";
 
