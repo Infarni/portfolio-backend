@@ -5,6 +5,7 @@ import { SequelizeDynamicModule } from "./dynamic-modules/sequelize/sequelize.mo
 import { HashModule } from "./modules/hash/hash.module";
 import { UserModule } from "./modules/user/user.module";
 import { AuthModule } from "./modules/auth/auth.module";
+import { PortfolioModule } from "./modules/portfolio/portfolio.module";
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { AuthModule } from "./modules/auth/auth.module";
     HashModule,
     UserModule,
     AuthModule,
+    PortfolioModule,
   ],
   controllers: [],
   providers: [],

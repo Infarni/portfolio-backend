@@ -13,7 +13,7 @@ import { IConfig } from "@/dynamic-modules/config/interfaces/config.interface";
 @Injectable()
 export class AuthService {
   private readonly accessTokenSecret: string;
-  private readonly accessTokenExpiresIn = "5m";
+  private readonly accessTokenExpiresIn = "1d";
 
   private readonly refreshTokenSecret: string;
   private readonly refreshTokenExpiresIn = "5d";

@@ -41,8 +41,4 @@ export class ConfigDto implements IConfig {
   @IsString()
   @IsNotEmpty()
   JWT_REFRESH_TOKEN_SECRET: string;
-
-  @IsString()
-  @IsNotEmpty()
-  REDIS_URI: string;
 }

@@ -15,5 +15,7 @@ export enum EError {
   INVALID_IP_ADDRESS = "Invalid ip address",
   INVALID_TOKEN = "Invalid token",
 
+  PORTFOLIO_NOT_FOUND = "Portfolio not found",
+
   UNKNOWN_ERROR = "Unknown error",
 }

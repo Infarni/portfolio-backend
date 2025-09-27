@@ -1,0 +1,27 @@
+import { ApiProperty } from "@nestjs/swagger";
+import { IPortfolioCreate } from "../interfaces/portfolio-create.interface";
+import { IsNotEmpty, IsString, MaxLength, MinLength } from "class-validator";
+import {
+  PORTFOLIO_NAME_MAX_LENGTH,
+  PORTFOLIO_NAME_MIN_LENGTH,
+} from "../constants/portfolio-name.constants";
+import {
+  PORTFOLIO_DESCRIPTION_MAX_LENGTH,
+  PORTFOLIO_DESCRIPTION_MIN_LENGTH,
+} from "../constants/portfolio-description.constants";
+
+export class PortfolioCreateDto implements IPortfolioCreate {
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(PORTFOLIO_NAME_MIN_LENGTH)
+  @MaxLength(PORTFOLIO_NAME_MAX_LENGTH)
+  name: string;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(PORTFOLIO_DESCRIPTION_MIN_LENGTH)
+  @MaxLength(PORTFOLIO_DESCRIPTION_MAX_LENGTH)
+  description: string;
+}
