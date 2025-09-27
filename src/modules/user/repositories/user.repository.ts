@@ -41,4 +41,8 @@ export class UserRepository {
       transaction: options?.transaction,
     });
   }
+
+  async deleteById(id: number): Promise<void> {
+    await this.userModel.destroy({ where: { id } });
+  }
 }

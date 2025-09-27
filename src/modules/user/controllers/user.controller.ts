@@ -1,10 +1,20 @@
-import { Body, Controller, Get, Post, UseGuards } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+  UseGuards,
+} from "@nestjs/common";
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
   ApiBody,
   ApiConflictResponse,
   ApiCreatedResponse,
+  ApiNoContentResponse,
   ApiOkResponse,
   ApiTags,
   ApiUnauthorizedResponse,
@@ -50,5 +60,15 @@ export class UserController {
     return plainToInstance(UserReadDto, user, {
       excludeExtraneousValues: true,
     });
+  }
+
+  @ApiBearerAuth(EAuthSchema.BEARER)
+  @ApiNoContentResponse()
+  @ApiUnauthorizedResponse({ type: HttpExceptionDto })
+  @Delete("me")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @UseGuards(AccessGuard)
+  async deleteMe(@UserId() userId: number): Promise<void> {
+    await this.userService.deleteById(userId);
   }
 }

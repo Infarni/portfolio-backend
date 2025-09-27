@@ -73,4 +73,13 @@ export class UserService {
 
     return user;
   }
+
+  async deleteById(id: number): Promise<void> {
+    const user = await this.userRepository.findById(id);
+    if (!user) {
+      return;
+    }
+
+    await this.userRepository.deleteById(id);
+  }
 }
