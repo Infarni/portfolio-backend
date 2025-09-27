@@ -13,7 +13,7 @@ export class HealthController {
 
   @ApiOkResponse({ type: HealthCheckResponseDto })
   @Get("check")
-  check(): IHealthCheckResponse {
-    return this.healthService.check();
+  async check(): Promise<IHealthCheckResponse> {
+    return await this.healthService.check();
   }
 }
