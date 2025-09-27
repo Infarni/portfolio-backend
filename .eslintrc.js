@@ -23,5 +23,6 @@ module.exports = {
     "@typescript-eslint/explicit-module-boundary-types": "off",
     "@typescript-eslint/no-explicit-any": "warn",
     "@typescript-eslint/no-inferrable-types": "error",
+    "@typescript-eslint/no-empty-object-type": "off",
   },
 };
