@@ -1,4 +1,9 @@
-import { ConflictException, Injectable, Logger } from "@nestjs/common";
+import {
+  ConflictException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from "@nestjs/common";
 import { UserRepository } from "../repositories/user.repository";
 import { IUser } from "../interfaces/user.interface";
 import { InjectConnection } from "@nestjs/sequelize";
@@ -58,5 +63,14 @@ export class UserService {
 
       throw error;
     }
+  }
+
+  async readById(id: number): Promise<IUser> {
+    const user = await this.userRepository.findById(id);
+    if (!user) {
+      throw new NotFoundException(EError.USER_NOT_FOUND);
+    }
+
+    return user;
   }
 }

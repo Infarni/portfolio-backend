@@ -28,13 +28,17 @@ export class UserRepository {
     return user;
   }
 
+  async findById(id: number): Promise<IUser | null> {
+    return await this.userModel.findByPk(id);
+  }
+
   async findOne(
     data: IUserRepoFind,
     options?: IRepositoryOptions,
   ): Promise<IUser | null> {
     return await this.userModel.findOne({
       where: data,
-      transaction: options.transaction,
+      transaction: options?.transaction,
     });
   }
 }

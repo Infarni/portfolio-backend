@@ -4,6 +4,7 @@ import { ConfigDynamicModule } from "./dynamic-modules/config/config.module";
 import { SequelizeDynamicModule } from "./dynamic-modules/sequelize/sequelize.module";
 import { HashModule } from "./modules/hash/hash.module";
 import { UserModule } from "./modules/user/user.module";
+import { AuthModule } from "./modules/auth/auth.module";
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { UserModule } from "./modules/user/user.module";
     HealthModule,
     HashModule,
     UserModule,
+    AuthModule,
   ],
   controllers: [],
   providers: [],

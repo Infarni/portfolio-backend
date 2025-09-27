@@ -9,5 +9,6 @@ import { UserController } from "./controllers/user.controller";
   imports: [SequelizeFeatureModule, HashModule],
   controllers: [UserController],
   providers: [UserService, UserRepository],
+  exports: [UserRepository],
 })
 export class UserModule {}

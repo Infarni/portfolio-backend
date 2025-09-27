@@ -33,4 +33,12 @@ export class ConfigDto implements IConfig {
   @IsString()
   @IsNotEmpty()
   POSTGRES_DATABASE: string;
+
+  @IsString()
+  @IsNotEmpty()
+  JWT_ACCESS_TOKEN_SECRET: string;
+
+  @IsString()
+  @IsNotEmpty()
+  JWT_REFRESH_TOKEN_SECRET: string;
 }
