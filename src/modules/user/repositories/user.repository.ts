@@ -4,7 +4,6 @@ import { Injectable, Logger } from "@nestjs/common";
 import { IUserRepoCreate } from "../interfaces/user-repo-create.interface";
 import { IUser } from "../interfaces/user.interface";
 import { IUserRepoFind } from "../interfaces/user-repo-find.interface";
-import { IRepositoryOptions } from "@/common/interfaces/repository-options.interface";
 
 @Injectable()
 export class UserRepository {
@@ -14,15 +13,10 @@ export class UserRepository {
     @InjectModel(UserModel) private readonly userModel: typeof UserModel,
   ) {}
 
-  async create(
-    data: IUserRepoCreate,
-    options?: IRepositoryOptions,
-  ): Promise<IUser> {
+  async create(data: IUserRepoCreate): Promise<IUser> {
     const user = await this.userModel.create(
       { ...data, updatedAt: new Date(), createdAt: new Date() },
-      {
-        transaction: options?.transaction,
-      },
+      {},
     );
 
     return user;
@@ -32,13 +26,9 @@ export class UserRepository {
     return await this.userModel.findByPk(id);
   }
 
-  async findOne(
-    data: IUserRepoFind,
-    options?: IRepositoryOptions,
-  ): Promise<IUser | null> {
+  async findOne(data: IUserRepoFind): Promise<IUser | null> {
     return await this.userModel.findOne({
       where: data,
-      transaction: options?.transaction,
     });
   }
 
