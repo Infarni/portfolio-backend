@@ -4,6 +4,9 @@ import { IPortfolioCreate } from "../interfaces/portfolio-create.interface";
 import { IPortfolio } from "../interfaces/portfolio.interface";
 import * as path from "path";
 import * as fs from "fs/promises";
+import { UserModel } from "@/modules/user/models/user.model";
+import { IPaginationRequest } from "@/common/interfaces/pagination-request.interface";
+import { PortfolioImageModel } from "../models/portfolio-image.model";
 
 @Injectable()
 export class PortfolioService {
@@ -21,7 +24,16 @@ export class PortfolioService {
   }
 
   async readById(id: number): Promise<IPortfolio | null> {
-    return await this.portfolioRepository.findById(id);
+    return await this.portfolioRepository.findById(id, {
+      include: [UserModel, PortfolioImageModel],
+    });
+  }
+
+  async readByUserId(
+    userId: number,
+    pagination: IPaginationRequest,
+  ): Promise<IPortfolio[]> {
+    return await this.portfolioRepository.findByUserId(userId, pagination);
   }
 
   async deleteById(id: number): Promise<void> {

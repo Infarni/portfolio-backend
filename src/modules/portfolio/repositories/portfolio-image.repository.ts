@@ -5,6 +5,7 @@ import { IPortfolioImageRepoCreate } from "../interfaces/portfolio-image-repo-cr
 import { IPortfolioImage } from "../interfaces/portfolio-image.interface";
 import { IPaginationRequest } from "@/common/interfaces/pagination-request.interface";
 import { IPortfolioImageRepoUpdate } from "../interfaces/portfolio-image-repo-update.interface";
+import { IRepositoryOptions } from "@/common/interfaces/repository-options.interface";
 
 @Injectable()
 export class PortfolioImageRepository {
@@ -13,41 +14,32 @@ export class PortfolioImageRepository {
     private readonly portfolioImageModel: typeof PortfolioImageModel,
   ) {}
 
-  async create(data: IPortfolioImageRepoCreate): Promise<IPortfolioImage> {
-    const portfolio = await this.portfolioImageModel.create({
-      ...data,
-      updatedAt: new Date(),
-      createdAt: new Date(),
-    });
+  async create(
+    data: IPortfolioImageRepoCreate,
+    options?: IRepositoryOptions,
+  ): Promise<IPortfolioImage> {
+    const portfolio = await this.portfolioImageModel.create(
+      {
+        ...data,
+        updatedAt: new Date(),
+        createdAt: new Date(),
+      },
+      options,
+    );
 
     return portfolio;
   }
 
-  async findById(id: number): Promise<IPortfolioImage | null> {
-    return await this.portfolioImageModel.findByPk(id);
+  async findById(
+    id: number,
+    options?: IRepositoryOptions,
+  ): Promise<IPortfolioImage | null> {
+    return await this.portfolioImageModel.findByPk(id, options);
   }
 
-  async findAll(pagination?: IPaginationRequest): Promise<IPortfolioImage[]> {
-    let offset = undefined;
-    let limit = undefined;
-
-    if (pagination) {
-      const { page, take } = pagination;
-
-      offset = (page - 1) * take;
-      limit = take;
-    }
-
-    return await this.portfolioImageModel.findAll({
-      order: [["createdAt", "DESC"]],
-      offset,
-      limit,
-    });
-  }
-
-  async findByPortfolioId(
-    portfolioId: number,
+  async findAll(
     pagination?: IPaginationRequest,
+    options?: IRepositoryOptions,
   ): Promise<IPortfolioImage[]> {
     let offset = undefined;
     let limit = undefined;
@@ -60,26 +52,28 @@ export class PortfolioImageRepository {
     }
 
     return await this.portfolioImageModel.findAll({
-      where: { portfolioId },
       order: [["createdAt", "DESC"]],
       offset,
       limit,
+      ...options,
     });
   }
 
   async updateById(
     id: number,
     data: IPortfolioImageRepoUpdate,
+    options?: IRepositoryOptions,
   ): Promise<IPortfolioImage> {
     const result = await this.portfolioImageModel.update(data, {
       where: { id },
       returning: true,
+      ...options,
     });
 
     return result[1][0];
   }
 
-  async deleteById(id: number): Promise<void> {
-    await this.portfolioImageModel.destroy({ where: { id } });
+  async deleteById(id: number, options?: IRepositoryOptions): Promise<void> {
+    await this.portfolioImageModel.destroy({ where: { id }, ...options });
   }
 }

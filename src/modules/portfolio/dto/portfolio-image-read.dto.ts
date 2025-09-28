@@ -1,6 +1,8 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { IPortfolioImageRead } from "../interfaces/portfolio-image-read.interface";
-import { Expose } from "class-transformer";
+import { Expose, Type } from "class-transformer";
+import { IPortfolio } from "../interfaces/portfolio.interface";
+import { PortfolioReadDto } from "./portfolio-read.dto";
 
 export class PortfolioImageReadDto implements IPortfolioImageRead {
   @Expose()
@@ -18,6 +20,15 @@ export class PortfolioImageReadDto implements IPortfolioImageRead {
   @Expose()
   @ApiProperty()
   url: string;
+
+  @Expose()
+  @ApiProperty()
+  portfolioId: number;
+
+  @Expose()
+  @ApiPropertyOptional({ type: PortfolioReadDto })
+  @Type(() => PortfolioReadDto)
+  portfolio: IPortfolio;
 
   @Expose()
   @ApiProperty()

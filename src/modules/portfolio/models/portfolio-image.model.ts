@@ -1,14 +1,18 @@
 import {
   AutoIncrement,
+  BelongsTo,
   Column,
   CreatedAt,
   DataType,
+  ForeignKey,
   Model,
   PrimaryKey,
   Table,
   UpdatedAt,
 } from "sequelize-typescript";
 import { IPortfolioImage } from "../interfaces/portfolio-image.interface";
+import { IPortfolio } from "../interfaces/portfolio.interface";
+import { PortfolioModel } from "./portfolio.model";
 
 @Table({ tableName: "portfolio_images", timestamps: true })
 export class PortfolioImageModel extends Model implements IPortfolioImage {
@@ -29,8 +33,12 @@ export class PortfolioImageModel extends Model implements IPortfolioImage {
   @Column({ allowNull: true })
   path: string;
 
+  @ForeignKey(() => PortfolioModel)
   @Column
   portfolioId: number;
+
+  @BelongsTo(() => PortfolioModel)
+  portfolio: IPortfolio;
 
   @UpdatedAt
   @Column

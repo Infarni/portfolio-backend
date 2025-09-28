@@ -127,26 +127,6 @@ export class PortfolioImageController {
   }
 
   @ApiBearerAuth(EAuthSchema.BEARER)
-  @ApiOkResponse({ type: [PortfolioImageReadDto] })
-  @ApiBadRequestResponse({ type: HttpExceptionDto })
-  @ApiNotFoundResponse({ type: HttpExceptionDto })
-  @Get("/by-portfolio-id/:portfolioId")
-  @UseGuards(AccessGuard, PortfolioExistsGuard)
-  async getByPortfolioId(
-    @Param("portfolioId", new ParseIntPipe()) portfolioId: number,
-    @Query() query: PaginationRequestDto,
-  ): Promise<IPortfolioImageRead[]> {
-    const portfolioImages = await this.portfolioImageService.readByPortfolioId(
-      portfolioId,
-      query,
-    );
-
-    return plainToInstance(PortfolioImageReadDto, portfolioImages, {
-      excludeExtraneousValues: true,
-    });
-  }
-
-  @ApiBearerAuth(EAuthSchema.BEARER)
   @ApiOkResponse({ type: PortfolioImageReadDto })
   @ApiBadRequestResponse({ type: HttpExceptionDto })
   @ApiNotFoundResponse({ type: HttpExceptionDto })

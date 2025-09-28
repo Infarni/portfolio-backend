@@ -65,7 +65,11 @@ export class PortfolioController {
   async getById(
     @Param("portfolioId", new ParseIntPipe()) id: number,
   ): Promise<IPortfolioRead> {
-    return await this.portfolioService.readById(id);
+    const portfolio = await this.portfolioService.readById(id);
+
+    return plainToInstance(PortfolioReadDto, portfolio, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @ApiBearerAuth(EAuthSchema.BEARER)

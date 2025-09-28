@@ -1,4 +1,7 @@
 import { IPortfolioImage } from "./portfolio-image.interface";
 
 export interface IPortfolioImageRepoCreate
-  extends Omit<IPortfolioImage, "id" | "updatedAt" | "createdAt"> {}
+  extends Omit<
+    IPortfolioImage,
+    "id" | "portfolio" | "updatedAt" | "createdAt"
+  > {}

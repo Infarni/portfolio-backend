@@ -1,3 +1,5 @@
+import { IPortfolio } from "./portfolio.interface";
+
 export interface IPortfolioImage {
   id: number;
   name: string;
@@ -5,6 +7,7 @@ export interface IPortfolioImage {
   url?: string;
   path?: string;
   portfolioId: number;
+  portfolio?: IPortfolio;
   updatedAt: Date;
   createdAt: Date;
 }
