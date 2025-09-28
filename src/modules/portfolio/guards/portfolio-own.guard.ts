@@ -11,7 +11,7 @@ export class PortfolioOwnGuard implements CanActivate {
       .switchToHttp()
       .getRequest();
 
-    const portfolioIdParam = request.params.id;
+    const portfolioIdParam = request.params.portfolioId;
 
     const id = parseInt(portfolioIdParam, 10);
 

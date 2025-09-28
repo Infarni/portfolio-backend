@@ -11,14 +11,20 @@ import {
 } from "../constants/portfolio-description.constants";
 
 export class PortfolioCreateDto implements IPortfolioCreate {
-  @ApiProperty()
+  @ApiProperty({
+    minLength: PORTFOLIO_NAME_MIN_LENGTH,
+    maxLength: PORTFOLIO_NAME_MAX_LENGTH,
+  })
   @IsString()
   @IsNotEmpty()
   @MinLength(PORTFOLIO_NAME_MIN_LENGTH)
   @MaxLength(PORTFOLIO_NAME_MAX_LENGTH)
   name: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    minLength: PORTFOLIO_DESCRIPTION_MIN_LENGTH,
+    maxLength: PORTFOLIO_DESCRIPTION_MAX_LENGTH,
+  })
   @IsString()
   @IsNotEmpty()
   @MinLength(PORTFOLIO_DESCRIPTION_MIN_LENGTH)

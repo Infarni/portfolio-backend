@@ -68,8 +68,7 @@ export class PortfolioService {
 
     try {
       await fs.access(dirPath);
-    } catch {
       await fs.rmdir(dirPath, { recursive: true });
-    }
+    } catch {}
   }
 }

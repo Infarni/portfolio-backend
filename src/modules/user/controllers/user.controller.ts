@@ -25,7 +25,7 @@ import { IUserRead } from "../interfaces/user-read.interface";
 import { UserReadDto } from "../dto/user-read.dto";
 import { HttpExceptionDto } from "@/common/dto/http-exception.dto";
 import { plainToInstance } from "class-transformer";
-import { AccessGuard } from "@/modules/auth/guards/auth.guard";
+import { AccessGuard } from "@/modules/auth/guards/access.guard";
 import { UserId } from "@/modules/auth/decorators/user-id.decorator";
 import { EAuthSchema } from "@/common/enums/auth-schema.enum";
 

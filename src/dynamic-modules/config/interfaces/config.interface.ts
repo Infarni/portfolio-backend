@@ -3,6 +3,8 @@ export interface IConfig {
   VERSION: string;
   CORS_ORIGINS: string;
 
+  BASE_API_URL: string;
+
   POSTGRES_HOST: string;
   POSTGRES_PORT: string;
   POSTGRES_USERNAME: string;

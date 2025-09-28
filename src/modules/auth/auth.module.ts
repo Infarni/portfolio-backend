@@ -6,7 +6,7 @@ import { SessionRepository } from "./repositories/session.repository";
 import { UserModule } from "../user/user.module";
 import { HashModule } from "../hash/hash.module";
 import { SequelizeDynamicModule } from "./dynamic-modules/sequelize.module";
-import { AccessGuard } from "./guards/auth.guard";
+import { AccessGuard } from "./guards/access.guard";
 
 @Global()
 @Module({

@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsPort, IsString } from "class-validator";
+import { IsNotEmpty, IsPort, IsString, IsUrl } from "class-validator";
 import { IConfig } from "../interfaces/config.interface";
 
 export class ConfigDto implements IConfig {
@@ -13,6 +13,10 @@ export class ConfigDto implements IConfig {
   @IsString()
   @IsNotEmpty()
   CORS_ORIGINS: string;
+
+  @IsUrl()
+  @IsNotEmpty()
+  BASE_API_URL: string;
 
   @IsString()
   @IsNotEmpty()

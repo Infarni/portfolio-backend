@@ -95,8 +95,7 @@ export class UserService {
 
     try {
       await fs.access(dirPath);
-    } catch {
       await fs.rmdir(dirPath, { recursive: true });
-    }
+    } catch {}
   }
 }

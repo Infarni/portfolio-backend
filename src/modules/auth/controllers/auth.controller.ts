@@ -7,6 +7,7 @@ import {
   ApiBearerAuth,
   ApiBody,
   ApiCreatedResponse,
+  ApiTags,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
 import { TokensDto } from "../dto/tokens.dto";
@@ -16,9 +17,12 @@ import { UserId } from "../decorators/user-id.decorator";
 import { RefreshToken } from "../decorators/refresh-token.decorator";
 import { EAuthSchema } from "@/common/enums/auth-schema.enum";
 import { RefreshGuard } from "../guards/refresh.guard";
-import { AccessGuard } from "../guards/auth.guard";
+import { AccessGuard } from "../guards/access.guard";
 
-@Controller("auth")
+const NAMESPACE = "auth";
+
+@ApiTags(NAMESPACE)
+@Controller(NAMESPACE)
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
