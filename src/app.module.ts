@@ -6,11 +6,13 @@ import { HashModule } from "./modules/hash/hash.module";
 import { UserModule } from "./modules/user/user.module";
 import { AuthModule } from "./modules/auth/auth.module";
 import { PortfolioModule } from "./modules/portfolio/portfolio.module";
+import { ServeStaticDynamicModule } from "./dynamic-modules/serve-static/serve-static.module";
 
 @Module({
   imports: [
     ConfigDynamicModule,
     SequelizeDynamicModule,
+    ServeStaticDynamicModule,
     HealthModule,
     HashModule,
     UserModule,
