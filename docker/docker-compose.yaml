@@ -12,6 +12,8 @@ services:
       POSTGRES_DB: "portfolio"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    expose:
+      - 5432
 
   backend:
     build:
@@ -22,8 +24,8 @@ services:
     depends_on:
       - postgres
     environment:
-      PORT: 80
-      VERSION: initial
+      PORT: 8000
+      VERSION: develop
       CORS_ORIGINS: "http://127.0.0.1:8000\nhttp://0.0.0.0:8000\nhttp://localhost:8000"
       BASE_API_URL: http://127.0.0.1:8000
       POSTGRES_HOST: postgres
@@ -36,9 +38,10 @@ services:
       JWT_REFRESH_TOKEN_SECRET: refreshSecret
 
     ports:
-      - "8000:80"
+      - "8000:8000"
     volumes:
-      - ../media:/app/media
+      - media:/app/media
 
 volumes:
   pgdata:
+  media:
