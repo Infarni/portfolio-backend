@@ -17,16 +17,16 @@ export class PortfolioImageExistsGuard implements CanActivate {
       .switchToHttp()
       .getRequest();
 
-    const portfolioIdParam = request.params.portfolioImageId;
+    const portfolioImageIdParam = request.params.portfolioImageId;
 
-    const id = parseInt(portfolioIdParam, 10);
+    const id = parseInt(portfolioImageIdParam, 10);
 
     if (isNaN(id)) {
       return false;
     }
 
-    const portfolio = await this.portfolioImageService.readById(id);
-    if (!portfolio) {
+    const portfolioImage = await this.portfolioImageService.readById(id);
+    if (!portfolioImage) {
       throw new NotFoundException(EError.PORTFOLIO_IMAGE_NOT_FOUND);
     }
 

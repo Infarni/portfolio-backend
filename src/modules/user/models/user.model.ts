@@ -8,7 +8,7 @@ import {
   Table,
   UpdatedAt,
 } from "sequelize-typescript";
-import { IUser } from "../interfaces/user.interface";
+import { IUser } from "../interfaces/user/user.interface";
 
 @Table({ tableName: "users", timestamps: true })
 export class UserModel extends Model implements IUser {

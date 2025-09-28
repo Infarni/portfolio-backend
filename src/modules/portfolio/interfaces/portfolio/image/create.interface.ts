@@ -1,4 +1,4 @@
-import { IPortfolioImage } from "./portfolio-image.interface";
+import { IPortfolioImage } from "./image.interface";
 
 export interface IPortfolioImageCreate
   extends Omit<

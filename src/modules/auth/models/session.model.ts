@@ -8,7 +8,7 @@ import {
   Table,
   UpdatedAt,
 } from "sequelize-typescript";
-import { ISession } from "../interfaces/session.interface";
+import { ISession } from "../interfaces/session/session.interface";
 
 @Table({ tableName: "sessions", timestamps: true })
 export class SessionModel extends Model implements ISession {

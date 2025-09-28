@@ -1,7 +1,5 @@
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import { PortfolioImageRepository } from "../repositories/portfolio-image.repository";
-import { IPortfolioImageCreate } from "../interfaces/portfolio-image-create.interface";
-import { IPortfolioImage } from "../interfaces/portfolio-image.interface";
 import * as fs from "fs/promises";
 import * as path from "path";
 import { ConfigService } from "@nestjs/config";
@@ -13,6 +11,8 @@ import { Sequelize } from "sequelize-typescript";
 import { PortfolioRepository } from "../repositories/portfolio.repository";
 import { EError } from "@/common/enums/errors.enum";
 import { UserModel } from "@/modules/user/models/user.model";
+import { IPortfolioImageCreate } from "../interfaces/portfolio/image/create.interface";
+import { IPortfolioImage } from "../interfaces/portfolio/image/image.interface";
 
 @Injectable()
 export class PortfolioImageService {
@@ -65,14 +65,19 @@ export class PortfolioImageService {
         fileExtension,
       );
 
-      return await this.portfolioImageRepository.updateById(
-        portfolioImage.id,
-        {
-          url: fileUrl,
-          path: filePath,
-        },
-        { transaction },
-      );
+      const updatedPortfolioImage =
+        await this.portfolioImageRepository.updateById(
+          portfolioImage.id,
+          {
+            url: fileUrl,
+            path: filePath,
+          },
+          { transaction },
+        );
+
+      await transaction.commit();
+
+      return updatedPortfolioImage;
     } catch {
       await transaction.rollback();
 

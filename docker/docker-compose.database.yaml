@@ -1,3 +1,5 @@
+version: "3.9"
+
 services:
   postgres:
     image: postgres:18.0-alpine3.22
@@ -8,5 +10,35 @@ services:
       POSTGRES_USER: "portfolio"
       POSTGRES_PASSWORD: "portfoliopw"
       POSTGRES_DB: "portfolio"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+    container_name: portfolio-backend
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      PORT: 80
+      VERSION: initial
+      CORS_ORIGINS: "http://127.0.0.1:8000\nhttp://0.0.0.0:8000\nhttp://localhost:8000"
+      BASE_API_URL: http://127.0.0.1:8000
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USERNAME: portfolio
+      POSTGRES_PASSWORD: portfoliopw
+      POSTGRES_DATABASE: portfolio
+
+      JWT_ACCESS_TOKEN_SECRET: accessSecret
+      JWT_REFRESH_TOKEN_SECRET: refreshSecret
+
     ports:
-      - 5433:5432
+      - "8000:80"
+    volumes:
+      - ../media:/app/media
+
+volumes:
+  pgdata:

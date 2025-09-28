@@ -1,5 +1,4 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IUserCreate } from "../interfaces/user-create.interface";
 import {
   IsEmail,
   IsNotEmpty,
@@ -24,6 +23,7 @@ import {
   USER_PASSWORD_PATTERN,
   USER_PASSWORD_PATTERN_ERROR,
 } from "../constants/password.constants";
+import { IUserCreate } from "../interfaces/user/create.interface";
 
 export class UserCreateDto implements IUserCreate {
   @ApiProperty()

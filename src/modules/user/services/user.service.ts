@@ -5,14 +5,14 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { UserRepository } from "../repositories/user.repository";
-import { IUser } from "../interfaces/user.interface";
 import { InjectConnection } from "@nestjs/sequelize";
 import { Sequelize } from "sequelize-typescript";
 import { EError } from "@/common/enums/errors.enum";
-import { IUserCreate } from "../interfaces/user-create.interface";
 import { HashService } from "@/modules/hash/hash.service";
 import * as fs from "fs/promises";
 import * as path from "path";
+import { IUserCreate } from "../interfaces/user/create.interface";
+import { IUser } from "../interfaces/user/user.interface";
 
 @Injectable()
 export class UserService {

@@ -1,9 +1,9 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/sequelize";
 import { SessionModel } from "../models/session.model";
-import { ISessionRepoCreate } from "../interfaces/session-repo-create.interface";
-import { ISession } from "../interfaces/session.interface";
 import { IRepositoryOptions } from "@/common/interfaces/repository-options.interface";
+import { ISessionRepoCreate } from "../interfaces/session/repo/create.interface";
+import { ISession } from "../interfaces/session/session.interface";
 
 @Injectable()
 export class SessionRepository {

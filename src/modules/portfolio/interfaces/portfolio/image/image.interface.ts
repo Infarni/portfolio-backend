@@ -1,4 +1,4 @@
-import { IPortfolio } from "./portfolio.interface";
+import { IPortfolio } from "../portfolio.interface";
 
 export interface IPortfolioImage {
   id: number;

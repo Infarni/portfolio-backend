@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/sequelize";
 import { PortfolioModel } from "../models/portfolio.model";
-import { IPortfolio } from "../interfaces/portfolio.interface";
-import { IPortfolioRepoCreate } from "../interfaces/portfolio-repo-create.interface";
 import { IRepositoryOptions } from "@/common/interfaces/repository-options.interface";
 import { IPaginationRequest } from "@/common/interfaces/pagination-request.interface";
+import { IPortfolioRepoCreate } from "../interfaces/portfolio/repo/create.interface";
+import { IPortfolio } from "../interfaces/portfolio/portfolio.interface";
 
 @Injectable()
 export class PortfolioRepository {

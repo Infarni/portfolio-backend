@@ -11,11 +11,11 @@ import {
   Table,
   UpdatedAt,
 } from "sequelize-typescript";
-import { IPortfolio } from "../interfaces/portfolio.interface";
 import { UserModel } from "@/modules/user/models/user.model";
-import { IUser } from "@/modules/user/interfaces/user.interface";
-import { IPortfolioImage } from "../interfaces/portfolio-image.interface";
 import { PortfolioImageModel } from "./portfolio-image.model";
+import { IPortfolio } from "../interfaces/portfolio/portfolio.interface";
+import { IUser } from "@/modules/user/interfaces/user/user.interface";
+import { IPortfolioImage } from "../interfaces/portfolio/image/image.interface";
 
 @Table({ tableName: "portfolios", timestamps: true })
 export class PortfolioModel extends Model implements IPortfolio {

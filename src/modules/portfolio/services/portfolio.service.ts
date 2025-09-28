@@ -1,12 +1,12 @@
 import { Injectable } from "@nestjs/common";
 import { PortfolioRepository } from "../repositories/portfolio.repository";
-import { IPortfolioCreate } from "../interfaces/portfolio-create.interface";
-import { IPortfolio } from "../interfaces/portfolio.interface";
 import * as path from "path";
 import * as fs from "fs/promises";
 import { UserModel } from "@/modules/user/models/user.model";
 import { IPaginationRequest } from "@/common/interfaces/pagination-request.interface";
 import { PortfolioImageModel } from "../models/portfolio-image.model";
+import { IPortfolio } from "../interfaces/portfolio/portfolio.interface";
+import { IPortfolioCreate } from "../interfaces/portfolio/create.interface";
 
 @Injectable()
 export class PortfolioService {

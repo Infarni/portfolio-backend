@@ -1,5 +1,5 @@
-import { IUser } from "@/modules/user/interfaces/user.interface";
-import { IPortfolioImage } from "./portfolio-image.interface";
+import { IUser } from "@/modules/user/interfaces/user/user.interface";
+import { IPortfolioImage } from "./image/image.interface";
 
 export interface IPortfolio {
   id: number;

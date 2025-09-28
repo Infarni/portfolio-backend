@@ -19,5 +19,7 @@ export enum EError {
 
   PORTFOLIO_IMAGE_NOT_FOUND = "Portfolio image not found",
 
+  PORTFOLIO_IMAGE_COMMENT_NOT_FOUND = "Portfolio image comment not found",
+
   UNKNOWN_ERROR = "Unknown error",
 }

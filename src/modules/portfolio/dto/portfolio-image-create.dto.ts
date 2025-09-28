@@ -1,5 +1,4 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IPortfolioImageCreate } from "../interfaces/portfolio-image-create.interface";
 import { IsNotEmpty, IsString, MaxLength, MinLength } from "class-validator";
 import {
   PORTFOLIO_IMAGE_NAME_MAX_LENGTH,
@@ -9,6 +8,7 @@ import {
   PORTFOLIO_IMAGE_DESCRIPTION_MAX_LENGTH,
   PORTFOLIO_IMAGE_DESCRIPTION_MIN_LENGTH,
 } from "../constants/portfolio-image-description.constants";
+import { IPortfolioImageCreate } from "../interfaces/portfolio/image/create.interface";
 
 export class PortfolioImageCreateDto implements IPortfolioImageCreate {
   @ApiProperty({

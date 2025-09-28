@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IUserRead } from "../interfaces/user-read.interface";
 import { Expose } from "class-transformer";
+import { IUserRead } from "../interfaces/user/read.interface";
 
 export class UserReadDto implements IUserRead {
   @Expose()

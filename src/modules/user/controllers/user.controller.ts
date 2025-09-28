@@ -21,13 +21,13 @@ import {
 } from "@nestjs/swagger";
 import { UserService } from "../services/user.service";
 import { UserCreateDto } from "../dto/user-create.dto";
-import { IUserRead } from "../interfaces/user-read.interface";
 import { UserReadDto } from "../dto/user-read.dto";
 import { HttpExceptionDto } from "@/common/dto/http-exception.dto";
 import { plainToInstance } from "class-transformer";
 import { AccessGuard } from "@/modules/auth/guards/access.guard";
 import { UserId } from "@/modules/auth/decorators/user-id.decorator";
 import { EAuthSchema } from "@/common/enums/auth-schema.enum";
+import { IUserRead } from "../interfaces/user/read.interface";
 
 const NAMESPACE = "user";
 
